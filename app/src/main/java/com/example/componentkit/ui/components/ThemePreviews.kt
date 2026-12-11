@@ -37,11 +37,11 @@ private fun KitTextFieldPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
             Column(Modifier.padding(16.dp)) {
-                KitTextField(value = "Juan", onValueChange = {}, label = "Your name")
+                KitTextField(value = "Loriel", onValueChange = {}, label = "Abiad, Loriel")
                 KitTextField(
                     value = "A name that is far too long",
                     onValueChange = {},
-                    label = "Your name",
+                    label = "Abiad, Loriel",
                     errorMessage = "Maximum 20 characters"
                 )
             }
