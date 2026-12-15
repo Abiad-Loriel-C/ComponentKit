@@ -25,6 +25,7 @@ import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
+import com.example.componentkit.ui.components.KitSearchBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -35,6 +36,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var query by rememberSaveable { mutableStateOf("") }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -46,6 +48,7 @@ fun ComponentShowcaseScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text("Component Kit", style = MaterialTheme.typography.headlineMedium)
+            KitSearchBar(value = query, onValueChange = { query = it })
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dynamic color", Modifier.weight(1f))
@@ -75,13 +78,13 @@ fun ComponentShowcaseScreen(
             }
 
             KitCard(
-                title = "Lab 2-D",
+                title = "Lab 3- Component Kit",
                 subtitle = "Tap to see details",
                 expanded = expanded,
                 onExpandedChange = { expanded = it },
                 trailing = { StatusChip(status) }
             ) {
-                Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+                Text("Hello, ${name.ifBlank { "student" }}! - 2404025 - Laboratory Activity 3 - This card reads only from MaterialTheme,")
             }
         }
     }
